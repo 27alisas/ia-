@@ -7,7 +7,6 @@ import sys
 
 pygame.init()
 
-
 # -----------------------------
 # WINDOW SETTINGS
 # -----------------------------
@@ -19,7 +18,6 @@ screen = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("Cafe Rush")
 
 clock = pygame.time.Clock()
-
 
 # -----------------------------
 # COLOURS
@@ -40,6 +38,23 @@ title_font = pygame.font.Font(None, 42)
 large_font = pygame.font.Font(None, 36)
 normal_font = pygame.font.Font(None, 28)
 
+# -----------------------------
+# BUTTONS
+# -----------------------------
+
+coffee_button = pygame.Rect(250, 560, 200, 70)
+milk_button = pygame.Rect(500, 560, 200, 70)
+serve_button = pygame.Rect(750, 560, 200, 70)
+
+# -----------------------------
+# RECIPE
+# -----------------------------
+
+latte_recipe = [
+    "COFFEE",
+    "MILK",
+    "SERVE"
+]
 
 # -----------------------------
 # MAIN GAME LOOP
@@ -54,6 +69,17 @@ while running:
 
         if event.type == pygame.QUIT:
             running = False
+
+        if event.type == pygame.MOUSEBUTTONDOWN:
+
+            mouse_x, mouse_y = event.pos
+
+            if coffee_button.collidepoint(mouse_x, mouse_y):
+                print("Coffee button clicked!")
+            elif milk_button.collidepoint(mouse_x, mouse_y):
+                print("Milk button clicked!")
+            elif serve_button.collidepoint(mouse_x, mouse_y):
+                print("Serve button clicked!")
 
 
     # -----------------------------
