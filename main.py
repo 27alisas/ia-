@@ -1,14 +1,17 @@
 import pygame
 import sys
 
-# ------------------------------------
-# Initialize Pygame
-# ------------------------------------
+# -----------------------------
+# INITIALIZE PYGAME
+# -----------------------------
+
 pygame.init()
 
-# ------------------------------------
-# Window Settings
-# ------------------------------------
+
+# -----------------------------
+# WINDOW SETTINGS
+# -----------------------------
+
 WIDTH = 1200
 HEIGHT = 700
 
@@ -17,32 +20,250 @@ pygame.display.set_caption("Cafe Rush")
 
 clock = pygame.time.Clock()
 
-# ------------------------------------
-# Colours
-# ------------------------------------
-CREAM = (245, 236, 220)
 
-# ------------------------------------
-# Main Game Loop
-# ------------------------------------
+# -----------------------------
+# COLOURS
+# -----------------------------
+
+CREAM = (245, 236, 220)
+BROWN = (92, 64, 51)
+DARK_BROWN = (60, 42, 34)
+WHITE = (255, 255, 255)
+LIGHT_BROWN = (220, 195, 165)
+
+
+# -----------------------------
+# FONTS
+# -----------------------------
+
+title_font = pygame.font.Font(None, 42)
+large_font = pygame.font.Font(None, 36)
+normal_font = pygame.font.Font(None, 28)
+
+
+# -----------------------------
+# MAIN GAME LOOP
+# -----------------------------
+
 running = True
 
 while running:
 
-    # Check events
+    # Check for events
     for event in pygame.event.get():
 
         if event.type == pygame.QUIT:
             running = False
 
-    # Draw background
+
+    # -----------------------------
+    # DRAW BACKGROUND
+    # -----------------------------
+
     screen.fill(CREAM)
 
-    # Update screen
+
+    # -----------------------------
+    # DRAW TOP BAR
+    # -----------------------------
+
+    pygame.draw.rect(
+        screen,
+        BROWN,
+        (0, 0, WIDTH, 80)
+    )
+
+
+    # Title
+    title_text = title_font.render(
+        "CAFE RUSH",
+        True,
+        WHITE
+    )
+
+    screen.blit(
+        title_text,
+        (30, 22)
+    )
+
+
+    # Timer
+    timer_text = normal_font.render(
+        "TIME: 60",
+        True,
+        WHITE
+    )
+
+    screen.blit(
+        timer_text,
+        (850, 27)
+    )
+
+
+    # Score
+    score_text = normal_font.render(
+        "SCORE: 0",
+        True,
+        WHITE
+    )
+
+    screen.blit(
+        score_text,
+        (1030, 27)
+    )
+
+
+    # -----------------------------
+    # DRAW CURRENT ORDER PANEL
+    # -----------------------------
+
+    pygame.draw.rect(
+        screen,
+        WHITE,
+        (30, 110, 550, 400)
+    )
+
+
+    order_title = large_font.render(
+        "CURRENT ORDER",
+        True,
+        DARK_BROWN
+    )
+
+    screen.blit(
+        order_title,
+        (55, 135)
+    )
+
+
+    # Current order
+    latte_text = normal_font.render(
+        "☕ Latte",
+        True,
+        DARK_BROWN
+    )
+
+    screen.blit(
+        latte_text,
+        (55, 190)
+    )
+
+
+    # Recipe steps
+    step1 = normal_font.render(
+        "1. Add coffee",
+        True,
+        DARK_BROWN
+    )
+
+    step2 = normal_font.render(
+        "2. Add milk",
+        True,
+        DARK_BROWN
+    )
+
+    step3 = normal_font.render(
+        "3. Serve",
+        True,
+        DARK_BROWN
+    )
+
+    screen.blit(step1, (75, 250))
+    screen.blit(step2, (75, 290))
+    screen.blit(step3, (75, 330))
+
+
+    # -----------------------------
+    # DRAW ORDER QUEUE
+    # -----------------------------
+
+    pygame.draw.rect(
+        screen,
+        WHITE,
+        (610, 110, 560, 400)
+    )
+
+
+    queue_title = large_font.render(
+        "ORDER QUEUE",
+        True,
+        DARK_BROWN
+    )
+
+    screen.blit(
+        queue_title,
+        (635, 135)
+    )
+
+
+    orders = [
+        "1. Latte",
+        "2. Sandwich",
+        "3. Iced Tea"
+    ]
+
+    y_position = 200
+
+    for order in orders:
+
+        order_text = normal_font.render(
+            order,
+            True,
+            DARK_BROWN
+        )
+
+        screen.blit(
+            order_text,
+            (650, y_position)
+        )
+
+        y_position += 50
+
+
+    # -----------------------------
+    # DRAW BUTTONS
+    # -----------------------------
+
+    buttons = [
+        ("COFFEE", 250),
+        ("MILK", 500),
+        ("SERVE", 750)
+    ]
+
+    for button_text, x_position in buttons:
+
+        pygame.draw.rect(
+            screen,
+            LIGHT_BROWN,
+            (x_position, 560, 200, 70)
+        )
+
+        text = normal_font.render(
+            button_text,
+            True,
+            DARK_BROWN
+        )
+
+        text_rect = text.get_rect(
+            center=(x_position + 100, 595)
+        )
+
+        screen.blit(
+            text,
+            text_rect
+        )
+
+
+    # Update display
     pygame.display.flip()
 
-    # Run at 60 FPS
+    # Limit game to 60 FPS
     clock.tick(60)
+
+
+# -----------------------------
+# QUIT PYGAME
+# -----------------------------
 
 pygame.quit()
 sys.exit()
