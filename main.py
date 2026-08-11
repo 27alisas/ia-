@@ -56,6 +56,26 @@ latte_recipe = [
     "SERVE"
 ]
 
+current_step = 0
+
+# -----------------------------
+# VALIDATE STEP FUNCTION
+# -----------------------------
+
+def validate_step(action):
+    global current_step
+
+    expected_action = latte_recipe[current_step]
+
+    if action == expected_action:
+
+        print("CORRECT!")
+        current_step += 1
+
+    else:
+
+        print("WRONG STEP!")
+
 # -----------------------------
 # MAIN GAME LOOP
 # -----------------------------
@@ -75,11 +95,11 @@ while running:
             mouse_x, mouse_y = event.pos
 
             if coffee_button.collidepoint(mouse_x, mouse_y):
-                print("Coffee button clicked!")
+                validate_step("COFFEE")
             elif milk_button.collidepoint(mouse_x, mouse_y):
-                print("Milk button clicked!")
+                validate_step("MILK")
             elif serve_button.collidepoint(mouse_x, mouse_y):
-                print("Serve button clicked!")
+                validate_step("SERVE")
 
 
     # -----------------------------
