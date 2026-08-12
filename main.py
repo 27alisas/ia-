@@ -58,23 +58,46 @@ latte_recipe = [
 
 current_step = 0
 
+score = 0 
+
 # -----------------------------
 # VALIDATE STEP FUNCTION
 # -----------------------------
 
 def validate_step(action):
     global current_step
+    global score
 
+    # Check if the recipe is already complete
+    if current_step >= len(latte_recipe):
+        print("ORDER ALREADY COMPLETE!")
+        return
+
+    # Find the step the player is supposed to do
     expected_action = latte_recipe[current_step]
 
+    # Check whether the player's action is correct
     if action == expected_action:
 
         print("CORRECT!")
+
+        score += 10
         current_step += 1
+
+        # Check if the entire recipe has been completed
+        if current_step >= len(latte_recipe):
+
+            print("ORDER COMPLETE!")
+
+            score += 20
 
     else:
 
         print("WRONG STEP!")
+
+        score -= 5
+
+    print("Score:", score)
 
 # -----------------------------
 # MAIN GAME LOOP
@@ -148,7 +171,7 @@ while running:
 
     # Score
     score_text = normal_font.render(
-        "SCORE: 0",
+        f"SCORE: {score}",
         True,
         WHITE
     )
