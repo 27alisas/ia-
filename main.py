@@ -50,11 +50,27 @@ serve_button = pygame.Rect(750, 560, 200, 70)
 # RECIPE
 # -----------------------------
 
-latte_recipe = [
-    "COFFEE",
-    "MILK",
-    "SERVE"
-]
+menu = {
+    "Latte": [
+        "COFFEE",
+        "MILK",
+        "SERVE"
+    ],
+
+    "Iced Tea": [
+        "TEA",
+        "ICE",
+        "SERVE"
+    ],
+
+    "Sandwich": [
+        "BREAD",
+        "CHEESE",
+        "HAM",
+        "SERVE"
+    ]
+}
+current_order = "Sandwich"
 
 current_step = 0
 
@@ -69,12 +85,12 @@ def validate_step(action):
     global score
 
     # Check if the recipe is already complete
-    if current_step >= len(latte_recipe):
+    if current_step >= len(menu[current_order]):
         print("ORDER ALREADY COMPLETE!")
         return
 
     # Find the step the player is supposed to do
-    expected_action = latte_recipe[current_step]
+    expected_action = menu[current_order][current_step]
 
     # Check whether the player's action is correct
     if action == expected_action:
@@ -85,7 +101,7 @@ def validate_step(action):
         current_step += 1
 
         # Check if the entire recipe has been completed
-        if current_step >= len(latte_recipe):
+        if current_step >= len(menu[current_order]):
 
             print("ORDER COMPLETE!")
 
@@ -206,40 +222,37 @@ while running:
 
 
     # Current order
-    latte_text = normal_font.render(
-        "☕ Latte",
+    order_text = normal_font.render(
+        current_order,
         True,
         DARK_BROWN
     )
 
     screen.blit(
-        latte_text,
+        order_text,
         (55, 190)
     )
 
 
     # Recipe steps
-    step1 = normal_font.render(
-        "1. Add coffee",
-        True,
-        DARK_BROWN
-    )
+    recipe_steps = menu[current_order]
 
-    step2 = normal_font.render(
-        "2. Add milk",
-        True,
-        DARK_BROWN
-    )
+    y_position = 250
 
-    step3 = normal_font.render(
-        "3. Serve",
-        True,
-        DARK_BROWN
-    )
+    for number, step in enumerate(recipe_steps, start=1):
 
-    screen.blit(step1, (75, 250))
-    screen.blit(step2, (75, 290))
-    screen.blit(step3, (75, 330))
+        step_text = normal_font.render(
+            f"{number}. {step}",
+            True,
+            DARK_BROWN
+        )
+
+        screen.blit(
+            step_text,
+            (75, y_position)
+        )
+
+        y_position += 40
 
 
     # -----------------------------
