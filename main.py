@@ -42,9 +42,7 @@ normal_font = pygame.font.Font(None, 28)
 # BUTTONS
 # -----------------------------
 
-coffee_button = pygame.Rect(250, 560, 200, 70)
-milk_button = pygame.Rect(500, 560, 200, 70)
-serve_button = pygame.Rect(750, 560, 200, 70)
+buttons = []
 
 # -----------------------------
 # RECIPE
@@ -122,6 +120,30 @@ def validate_step(action):
 running = True
 
 while running:
+    # Create buttons based on the current recipe
+    recipe_steps = menu[current_order]
+
+    button_width = 200
+    button_height = 70
+    button_gap = 30
+
+    start_x = 100
+    button_y = 560
+
+    buttons = []
+
+    for step_number, action in enumerate(recipe_steps):
+
+        x_position = start_x + step_number * (button_width + button_gap)
+
+        button_rect = pygame.Rect(
+            x_position,
+            button_y,
+            button_width,
+            button_height
+        )
+
+        buttons.append((action, button_rect))
 
     # Check for events
     for event in pygame.event.get():
@@ -133,12 +155,11 @@ while running:
 
             mouse_x, mouse_y = event.pos
 
-            if coffee_button.collidepoint(mouse_x, mouse_y):
-                validate_step("COFFEE")
-            elif milk_button.collidepoint(mouse_x, mouse_y):
-                validate_step("MILK")
-            elif serve_button.collidepoint(mouse_x, mouse_y):
-                validate_step("SERVE")
+            for action, button_rect in buttons:
+
+                if button_rect.collidepoint(mouse_x, mouse_y):
+
+                    validate_step(action)
 
 
     # -----------------------------
@@ -301,45 +322,34 @@ while running:
 
         y_position += 50
 
-
     # -----------------------------
-    # DRAW BUTTONS
+    # DRAW DYNAMIC BUTTONS
     # -----------------------------
 
-    buttons = [
-        ("COFFEE", 250),
-        ("MILK", 500),
-        ("SERVE", 750)
-    ]
-
-    for button_text, x_position in buttons:
+    for action, button_rect in buttons:
 
         pygame.draw.rect(
             screen,
             LIGHT_BROWN,
-            (x_position, 560, 200, 70)
+            button_rect
         )
 
-        text = normal_font.render(
-            button_text,
+        button_text = normal_font.render(
+            action,
             True,
             DARK_BROWN
         )
 
-        text_rect = text.get_rect(
-            center=(x_position + 100, 595)
+        text_rect = button_text.get_rect(
+            center=button_rect.center
         )
 
         screen.blit(
-            text,
+            button_text,
             text_rect
         )
 
-
-    # Update display
     pygame.display.flip()
-
-    # Limit game to 60 FPS
     clock.tick(60)
 
 
