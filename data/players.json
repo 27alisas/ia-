@@ -1,6 +1,10 @@
 {
     "alisa": {
-        "high_score": 0,
-        "rounds_played": 0
+        "high_score": 210,
+        "rounds_played": 1
+    },
+    "rio": {
+        "high_score": 60,
+        "rounds_played": 1
     }
 }
