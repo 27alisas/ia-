@@ -1,10 +1,14 @@
 {
     "alisa": {
-        "high_score": 210,
-        "rounds_played": 1
+        "high_score": 1015,
+        "rounds_played": 3
     },
     "rio": {
         "high_score": 60,
+        "rounds_played": 1
+    },
+    "eugenia": {
+        "high_score": 170,
         "rounds_played": 1
     }
 }

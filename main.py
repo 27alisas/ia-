@@ -4,10 +4,7 @@ import json
 import os
 import random
 
-# -----------------------------
-# INITIALIZE PYGAME
-# -----------------------------
-
+#initialize pygame and create the window 
 pygame.init()
 
 WIDTH = 1200
@@ -17,10 +14,7 @@ screen = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("Cafe Rush")
 clock = pygame.time.Clock()
 
-# -----------------------------
-# COLOURS
-# -----------------------------
-
+#prepare all the colors I want to use
 CREAM = (245, 236, 220)
 BROWN = (92, 64, 51)
 DARK_BROWN = (60, 42, 34)
@@ -32,19 +26,13 @@ WALL = (235, 210, 180)
 FLOOR = (170, 125, 90)
 SKY = (170, 210, 235)
 
-# -----------------------------
-# FONTS
-# -----------------------------
-
+# set up the fonts
 title_font = pygame.font.Font(None, 72)
 large_font = pygame.font.Font(None, 40)
 normal_font = pygame.font.Font(None, 30)
 small_font = pygame.font.Font(None, 22)
 
-# -----------------------------
-# CONSTANTS
-# -----------------------------
-
+# constants for the game like rulebook values and menu items
 PLAYER_FILE = "data/players.json"
 ROUND_SECONDS = 180          # three-minute rounds
 POINTS_CORRECT = 10
@@ -68,11 +56,7 @@ INGREDIENT_COLORS = {
     "HAM": (235, 150, 150),
 }
 
-# -----------------------------
-# PLAYER DATA
-# -----------------------------
-
-
+# set up data folder 
 def load_players():
     try:
         with open(PLAYER_FILE, "r") as file:
@@ -88,11 +72,7 @@ def save_players(data):
         json.dump(data, file, indent=4)
 
 
-# -----------------------------
-# DRAWING HELPERS
-# -----------------------------
-
-
+#creating interface
 def draw_text(text, font, colour, pos, center=False):
     surface = font.render(text, True, colour)
     rect = surface.get_rect()
@@ -135,11 +115,7 @@ def load_ingredient_image(name):
     return surface
 
 
-# -----------------------------
-# INGREDIENT CLASS (DRAGGABLE)
-# -----------------------------
-
-
+#make it so that the ingredients can be dragged
 class Ingredient:
     def __init__(self, name, home):
         self.name = name
